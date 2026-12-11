@@ -4,6 +4,7 @@
 #include <string>
 
 #include "engine/types/Common.h"
+#include "engine/types/Vector.h"
 
 struct GLFWwindow;
 struct GLFWmonitor;
@@ -14,7 +15,13 @@ class Window {
     Window(std::string& _title, uint _width, uint _height);
     ~Window();
 
-    bool shouldClose();
+    bool isMinimized() const;
+
+    Vector2<uint> getSize() const;
+    uint getWidth() const;
+    uint getHeight() const;
+
+    bool shouldClose() const;
 
     void pollEvents();
     void swapBuffers();

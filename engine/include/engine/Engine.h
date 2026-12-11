@@ -4,6 +4,7 @@
 #include <string>
 
 #include "Game.h"
+#include "Renderer.h"
 #include "Window.h"
 #include "types/Common.h"
 
@@ -15,6 +16,7 @@ class Engine {
     void run(Game &game);
   private:
     Window window;
+    Renderer renderer;
 };
 
 #endif // GENESIS_ENGINE_ENGINE_H_

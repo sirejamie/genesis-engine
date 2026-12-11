@@ -7,6 +7,7 @@
 #include "glad/gl.h"
 
 #include "engine/types/Common.h"
+#include "engine/types/Vector.h"
 #include "engine/util/Logger.h"
 
 Window::Window() {}
@@ -21,7 +22,15 @@ Window::~Window() { destruct(); }
 
 // ---
 
-bool Window::shouldClose() { return glfwWindowShouldClose(window); }
+bool Window::isMinimized() const { return (width == 0 || height == 0); }
+
+Vector2<uint> Window::getSize() const { return { width, height }; }
+
+uint Window::getWidth() const { return width; };
+
+uint Window::getHeight() const { return height; };
+
+bool Window::shouldClose() const { return glfwWindowShouldClose(window); }
 
 void Window::pollEvents() { glfwPollEvents(); }
 void Window::swapBuffers() { glfwSwapBuffers(window); }

@@ -5,9 +5,9 @@
 
 class Pong : public Game {
   public:
-    void initialize();
-    void update(float deltaTime);
-    void render();
+    void initialize(Renderer& renderer);
+    void update(float deltaTime, Vector2<uint> viewportSize);
+    void render(Renderer& renderer);
 };
 
 #endif // GAMES_PONG_H_
