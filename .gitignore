@@ -66,3 +66,10 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# misc
+thirdparty/*
+.vs
+.vscode
+
+!thirdparty/README.md
