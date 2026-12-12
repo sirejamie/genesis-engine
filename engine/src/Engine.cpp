@@ -8,11 +8,12 @@
 #include "engine/types/Common.h"
 
 Engine::Engine(std::string& _title, uint _width, uint _height) 
-    : window(_title, _width, _height) {}
+    : window(_title, _width, _height), input(window.getHandle()) {}
 
 // ---
 
 void Engine::run(Game &game) {
+    renderer.setViewportSize(window.getSize());
     game.initialize(renderer);
 
     float lastTime = 0.0;
@@ -28,7 +29,7 @@ void Engine::run(Game &game) {
             renderer.setViewportSize(window.getSize());
 
         Vector2<uint> viewportSize = renderer.getViewportSize();
-        game.update(deltaTime, viewportSize);
+        game.update(input, deltaTime, viewportSize);
 
         renderer.beginFrame();
         game.render(renderer);

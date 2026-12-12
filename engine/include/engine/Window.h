@@ -15,6 +15,8 @@ class Window {
     Window(std::string& _title, uint _width, uint _height);
     ~Window();
 
+    GLFWwindow* getHandle() const;
+
     bool isMinimized() const;
 
     Vector2<uint> getSize() const;

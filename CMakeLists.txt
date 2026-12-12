@@ -32,11 +32,13 @@ set(genesis.engine.source
     engine/include/engine/Window.h
     engine/include/engine/Renderer.h
     engine/include/engine/Shader.h
+    engine/include/engine/Input.h
 
     engine/src/Engine.cpp
     engine/src/Window.cpp
     engine/src/Renderer.cpp
     engine/src/Shader.cpp
+    engine/src/Input.cpp
 )
 
 add_library(genesis.engine STATIC ${genesis.engine.source})
@@ -60,4 +62,5 @@ add_executable(pong
     games/pong/Pong.cpp
     games/pong/Main.cpp
 )
+target_compile_features(pong PRIVATE cxx_std_17)
 target_link_libraries(pong genesis.engine)

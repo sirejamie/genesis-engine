@@ -1,6 +1,7 @@
 #ifndef GENESIS_ENGINE_GAME_H_
 #define GENESIS_ENGINE_GAME_H_
 
+#include "Input.h"
 #include "Renderer.h"
 
 class Game {
@@ -8,7 +9,7 @@ class Game {
     ~Game() = default;
 
     virtual void initialize(Renderer& renderer) = 0;
-    virtual void update(float deltaTime, Vector2<uint> viewportSize) = 0;
+    virtual void update(Input& input, float deltaTime, Vector2<uint> viewportSize) = 0;
     virtual void render(Renderer& renderer) = 0;
 };
 

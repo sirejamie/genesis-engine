@@ -22,6 +22,8 @@ Window::~Window() { destruct(); }
 
 // ---
 
+GLFWwindow* Window::getHandle() const { return window; }
+
 bool Window::isMinimized() const { return (width == 0 || height == 0); }
 
 Vector2<uint> Window::getSize() const { return { width, height }; }
