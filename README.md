@@ -1,4 +1,4 @@
-# Genesis: Small Rendering Engine
+# Genesis: Tiny Rendering Engine
 
 > A new beginning.
 
