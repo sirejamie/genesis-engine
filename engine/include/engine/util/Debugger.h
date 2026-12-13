@@ -26,8 +26,7 @@ static void checkGL(const char *file, int line) {
             name = "GL_INVALID_FRAMEBUFFER_OPERATION";
             break;
         }
-        LOG_ERROR("OpenGL error %s (0x%x) at line %d in file %s", name, err,
-                  line, file);
+        LOG_ERROR("OpenGL error %s (0x%x) at line %d in file %s", name, err, line, file);
     }
 }
 

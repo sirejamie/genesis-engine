@@ -1,10 +1,10 @@
 #include "engine/Shader.h"
 
-#include <string>
-#include <vector>
 #include <filesystem>
 #include <fstream>
 #include <sstream>
+#include <string>
+#include <vector>
 
 #include "glad/gl.h"
 
@@ -16,9 +16,7 @@ std::string readFile(const std::string path) {
     std::ifstream file;
 
     if (!fs::exists(path)) {
-        LOG_ERROR(
-            "ReadFile: Cannot locate file '%s' because it does not exist",
-            path.c_str());
+        LOG_ERROR("ReadFile: Cannot locate file '%s' because it does not exist", path.c_str());
         exit(EXIT_FAILURE);
     }
 
@@ -46,8 +44,7 @@ std::string readFile(const std::string path) {
 
         return stream.str();
     } catch (std::ifstream::failure e) {
-        LOG_ERROR("ReadFile: Failed to read file at path '%s' due to: %s",
-                  path.c_str(), e.what());
+        LOG_ERROR("ReadFile: Failed to read file at path '%s' due to: %s", path.c_str(), e.what());
         exit(EXIT_FAILURE);
     }
 }
@@ -85,7 +82,9 @@ static bool checkProgram(GLuint program) {
 Shader::Shader() {}
 
 Shader::Shader(std::string _vertexFile, std::string _fragmentFile)
-    : vertexFile(_vertexFile), fragmentFile(_fragmentFile) { construct(); }
+    : vertexFile(_vertexFile), fragmentFile(_fragmentFile) {
+    construct();
+}
 
 Shader::~Shader() { destruct(); }
 
@@ -98,10 +97,8 @@ void Shader::useProgram() { glUseProgram(shaderProgram); }
 // ---
 
 void Shader::construct() {
-        const std::string fragmentSourceString =
-        readFile(fragmentFile).c_str();
-    const std::string vertexSourceString =
-        readFile(vertexFile).c_str();
+    const std::string fragmentSourceString = readFile(fragmentFile).c_str();
+    const std::string vertexSourceString = readFile(vertexFile).c_str();
 
     const char *fragmentSource = fragmentSourceString.c_str();
     const char *vertexSource = vertexSourceString.c_str();
@@ -136,6 +133,4 @@ void Shader::construct() {
     glDeleteShader(fragmentShader);
 }
 
-void Shader::destruct() {
-    glDeleteProgram(shaderProgram);
-}
+void Shader::destruct() { glDeleteProgram(shaderProgram); }

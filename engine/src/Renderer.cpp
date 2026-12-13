@@ -6,11 +6,10 @@
 
 #include "glad/gl.h"
 
-#include "engine/types/Color.h"
 #include "engine/Shader.h"
+#include "engine/types/Color.h"
 
-Renderer::Renderer()
-    : shader("./shaders/vertex.glsl", "./shaders/fragment.glsl") { construct(); }
+Renderer::Renderer() : shader("./shaders/vertex.glsl", "./shaders/fragment.glsl") { construct(); }
 
 Renderer::~Renderer() { destruct(); }
 
@@ -18,18 +17,17 @@ Renderer::~Renderer() { destruct(); }
 
 void Renderer::beginFrame() {
     glClear(GL_COLOR_BUFFER_BIT);
-    glClearColor(backgroundColor.r / 255.0f, backgroundColor.g / 255.0f, backgroundColor.b / 255.0f, 1.0f);
+    glClearColor(backgroundColor.r / 255.0f, backgroundColor.g / 255.0f, backgroundColor.b / 255.0f,
+                 1.0f);
 
     shader.useProgram();
 
-        // projection
-    glm::mat4 projection = glm::ortho(0.0f, (float)viewportSize.x,
-                                      (float)viewportSize.y, 0.0f, -1.0f, 1.0f);
+    // projection
+    glm::mat4 projection =
+        glm::ortho(0.0f, (float)viewportSize.x, (float)viewportSize.y, 0.0f, -1.0f, 1.0f);
 
-    GLint projectionLocation =
-        glGetUniformLocation(shader.getProgram(), "projection");
-    glUniformMatrix4fv(projectionLocation, 1, GL_FALSE,
-                       glm::value_ptr(projection));
+    GLint projectionLocation = glGetUniformLocation(shader.getProgram(), "projection");
+    glUniformMatrix4fv(projectionLocation, 1, GL_FALSE, glm::value_ptr(projection));
 
     // view
     glm::mat4 view = glm::mat4(1.0f);
@@ -38,14 +36,10 @@ void Renderer::beginFrame() {
     glUniformMatrix4fv(viewLocation, 1, GL_FALSE, glm::value_ptr(view));
 }
 
-void Renderer::endFrame() {
-    glBindVertexArray(0);
-}
+void Renderer::endFrame() { glBindVertexArray(0); }
 
-void Renderer::setBackgroundColor(Color3 color) {
-    backgroundColor = color;
-}
-    
+void Renderer::setBackgroundColor(Color3 color) { backgroundColor = color; }
+
 void Renderer::drawRectangle(Vector2<float> position, Vector2<float> size) {
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(position.x, position.y, 0.0f));
@@ -60,9 +54,9 @@ void Renderer::drawRectangle(Vector2<float> position, Vector2<float> size) {
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 }
 
-void Renderer::setViewportSize(Vector2<uint> size) { 
+void Renderer::setViewportSize(Vector2<uint> size) {
     viewportSize = size;
-    glViewport(0, 0, size.x, size.y); 
+    glViewport(0, 0, size.x, size.y);
 }
 
 Vector2<uint> Renderer::getViewportSize() const { return viewportSize; }
@@ -94,24 +88,22 @@ void Renderer::construct() {
     GLuint vertexBufferObject;
     glGenBuffers(1, &vertexBufferObject);
     glBindBuffer(GL_ARRAY_BUFFER, vertexBufferObject);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(rectangleVertices), rectangleVertices,
-                 GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(rectangleVertices), rectangleVertices, GL_STATIC_DRAW);
 
     GLuint elementBufferObject;
     glGenBuffers(1, &elementBufferObject);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, elementBufferObject);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(rectangleIndices),
-                 rectangleIndices, GL_STATIC_DRAW);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(rectangleIndices), rectangleIndices,
+                 GL_STATIC_DRAW);
 
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, (6 * sizeof(float)), 0);
     glEnableVertexAttribArray(0);
 
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, (6 * sizeof(float)), (void*)(3 * sizeof(float)));
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, (6 * sizeof(float)),
+                          (void *)(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
 
     glBindVertexArray(0);
 }
 
-void Renderer::destruct() {
-    glDeleteVertexArrays(1, &rectangleVertexArrayObject);
-}
+void Renderer::destruct() { glDeleteVertexArrays(1, &rectangleVertexArrayObject); }

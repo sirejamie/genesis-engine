@@ -11,10 +11,11 @@
 
 class Engine {
   public:
-    Engine(std::string& _title, uint _width, uint _height);
+    Engine(std::string &_title, uint _width, uint _height);
     ~Engine() = default;
 
     void run(Game &game);
+
   private:
     Window window;
     Renderer renderer;

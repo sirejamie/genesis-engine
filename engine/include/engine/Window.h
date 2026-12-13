@@ -12,10 +12,10 @@ struct GLFWmonitor;
 class Window {
   public:
     Window();
-    Window(std::string& _title, uint _width, uint _height);
+    Window(std::string &_title, uint _width, uint _height);
     ~Window();
 
-    GLFWwindow* getHandle() const;
+    GLFWwindow *getHandle() const;
 
     bool isMinimized() const;
 

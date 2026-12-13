@@ -12,9 +12,8 @@
 
 Window::Window() {}
 
-Window::Window(std::string& _title, uint _width, uint _height)
-    : title(_title), width(_width), height(_height), window(nullptr),
-      monitor(nullptr) {
+Window::Window(std::string &_title, uint _width, uint _height)
+    : title(_title), width(_width), height(_height), window(nullptr), monitor(nullptr) {
     construct();
 }
 
@@ -22,11 +21,11 @@ Window::~Window() { destruct(); }
 
 // ---
 
-GLFWwindow* Window::getHandle() const { return window; }
+GLFWwindow *Window::getHandle() const { return window; }
 
 bool Window::isMinimized() const { return (width == 0 || height == 0); }
 
-Vector2<uint> Window::getSize() const { return { width, height }; }
+Vector2<uint> Window::getSize() const { return {width, height}; }
 
 uint Window::getWidth() const { return width; };
 
@@ -81,7 +80,7 @@ void Window::construct() {
     LOG_INFO("OpenGL version supported - %s.", glGetString(GL_VERSION));
     LOG_INFO("Graphics Renderer - %s.", glGetString(GL_RENDERER));
 
-    /* 
+    /*
     int framebufferWidth;
     int framebufferHeight;
 
@@ -90,16 +89,14 @@ void Window::construct() {
     */
 
     glfwSetWindowUserPointer(window, this);
-    glfwSetFramebufferSizeCallback(window, [](GLFWwindow *window,
-                                              int newFramebufferWidth,
-                                              int newFramebufferHeight) {
-        auto *self = static_cast<Window *>(glfwGetWindowUserPointer(window));
-        self->width = newFramebufferWidth;
-        self->height = newFramebufferHeight;
-    });
+    glfwSetFramebufferSizeCallback(
+        window, [](GLFWwindow *window, int newFramebufferWidth, int newFramebufferHeight) {
+            auto *self = static_cast<Window *>(glfwGetWindowUserPointer(window));
+            self->width = newFramebufferWidth;
+            self->height = newFramebufferHeight;
+        });
 
-    glfwSetKeyCallback(window, [](GLFWwindow *window, int key, int scancode,
-                                  int action, int mods) {
+    glfwSetKeyCallback(window, [](GLFWwindow *window, int key, int scancode, int action, int mods) {
         if (action == GLFW_PRESS)
             if (key == GLFW_KEY_ESCAPE)
                 glfwSetWindowShouldClose(window, true);

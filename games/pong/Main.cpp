@@ -2,7 +2,7 @@
 #include "engine/Engine.h"
 
 int main(int charc, char **argv) {
-    std::string title;
+    std::string title = "Hello, Pong!";
     int width = 640;
     int height = 640;
 

@@ -4,8 +4,7 @@
 #include <cstdarg>
 #include <cstdio>
 
-inline void logMessage(std::FILE *out, const char *level, const char *fmt,
-                       ...) {
+inline void logMessage(std::FILE *out, const char *level, const char *fmt, ...) {
     std::fprintf(out, "[%s] ", level);
 
     va_list args;

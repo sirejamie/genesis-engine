@@ -1,13 +1,14 @@
 #include "engine/Engine.h"
 
 #include <string>
+#include <iostream>
 
 #include "GLFW/glfw3.h"
 #include "engine/Game.h"
 #include "engine/Window.h"
 #include "engine/types/Common.h"
 
-Engine::Engine(std::string& _title, uint _width, uint _height) 
+Engine::Engine(std::string &_title, uint _width, uint _height)
     : window(_title, _width, _height), input(window.getHandle()) {}
 
 // ---

@@ -19,12 +19,12 @@ enum class Key {
 
 class Input {
   public:
-    Input(GLFWwindow* _window);
+    Input(GLFWwindow *_window);
 
     bool isKeyDown(Key key) const;
 
   private:
-    GLFWwindow* window;
+    GLFWwindow *window;
 
     std::unordered_map<Key, int> keyMapping;
 };

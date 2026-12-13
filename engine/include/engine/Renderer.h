@@ -1,9 +1,9 @@
 #ifndef GENESIS_ENGINE_RENDERER_H_
 #define GENESIS_ENGINE_RENDERER_H_
 
+#include "Shader.h"
 #include "types/Color.h"
 #include "types/Vector.h"
-#include "Shader.h"
 
 class Renderer {
   public:
@@ -12,7 +12,7 @@ class Renderer {
 
     void beginFrame();
     void endFrame();
-    
+
     void setBackgroundColor(Color3 color);
     void drawRectangle(Vector2<float> position, Vector2<float> size);
 
