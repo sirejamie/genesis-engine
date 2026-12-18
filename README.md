@@ -1,8 +1,6 @@
-# Genesis: Tiny Rendering Engine
+# Pong
 
-> A new beginning.
-
-Genesis is a tiny rendering engine I made for experimentation and fun, messing with graphics programming and more!
+A custom Pong game made in OpenGL!
 
 ## License
 
